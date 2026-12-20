@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marketerhubmy-dotcom.github.io/am-anytime-fitness/sitemap.xml
