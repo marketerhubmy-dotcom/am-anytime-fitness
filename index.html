@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach Am | Personal Trainer di Semenyih – Konsultasi Percuma</title>
+<meta name="description" content="Personal training bersama Coach Am di Anytime Fitness EcoHill Mall, Semenyih. Sesuai untuk umur 30, 40, 50 ke atas. Tempah konsultasi & body assessment PERCUMA melalui WhatsApp.">
+<meta property="og:title" content="Coach Am – Personal Trainer di Semenyih">
+<meta property="og:description" content="Umur bukan halangan. Tempah konsultasi & body assessment PERCUMA.">
+<meta property="og:image" content="assets/after.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<!-- ⚠️ FACEBOOK PIXEL: tampal kod Meta Pixel di sini (gantikan PIXEL_ID) supaya iklan boleh track "Lead" bila orang klik WhatsApp.
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', 'PIXEL_ID'); fbq('track', 'PageView');
+</script>
+-->
+
+<style>
+:root{
+  --bg:#0e0d12; --bg2:#16141d; --card:#1d1a26; --line:#2c2838;
+  --txt:#f4f2f8; --mut:#a9a3b8;
+  --acc:#8b5cf6; --acc2:#a78bfa;
+  --wa:#25d366; --wa-d:#1da851;
+  --warn:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;font-size:17px;padding-bottom:84px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.1;text-transform:uppercase}
+h1{font-size:clamp(38px,9vw,60px)}
+h2{font-size:clamp(30px,7vw,44px);margin-bottom:18px}
+h3{font-size:19px;font-weight:800;margin-bottom:6px}
+.hl{color:var(--acc2)}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--acc2);margin-bottom:12px}
+p+p{margin-top:12px}
+.mut{color:var(--mut)}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px 22px;border-radius:14px;background:var(--wa);color:#05210f;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 8px 24px rgba(37,211,102,.25);transition:transform .15s,background .15s}
+.btn:hover{background:var(--wa-d);transform:translateY(-2px)}
+.btn svg{width:24px;height:24px;flex:none}
+.btn-note{text-align:center;font-size:14px;color:var(--mut);margin-top:10px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(14,13,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:Anton,sans-serif;font-size:24px;letter-spacing:1px}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:11px;color:var(--mut);letter-spacing:.5px;margin-top:-4px}
+.top a.mini{background:var(--wa);color:#05210f;font-weight:800;font-size:14px;padding:9px 14px;border-radius:10px;text-decoration:none}
+
+/* hero */
+.hero{padding:40px 0 56px;background:radial-gradient(120% 80% at 50% 0%,rgba(139,92,246,.28),transparent 70%)}
+.hero .loc{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:13px;color:var(--mut);margin-bottom:18px}
+.hero p.lead{font-size:19px;margin:18px 0 26px;color:#dcd7e6}
+.hero-img{margin:28px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:4/5;max-height:520px}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-img .tag{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.7);padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badges span{font-size:13px;background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+
+/* pain */
+.checks{list-style:none;display:grid;gap:12px;margin:22px 0}
+.checks li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 50px;position:relative}
+.checks li::before{content:"✕";position:absolute;left:16px;top:13px;width:24px;height:24px;border-radius:50%;background:#3b1d2a;color:#f87171;font-weight:800;font-size:13px;display:grid;place-items:center}
+.checks.good li::before{content:"✓";background:#123222;color:var(--wa)}
+
+/* story */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.ba figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:3/4.5;background:var(--card)}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba figcaption{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.75);font-size:12px;font-weight:800;letter-spacing:1px;padding:5px 10px;border-radius:6px;text-transform:uppercase}
+.ba figure:last-child figcaption{background:var(--acc)}
+.quote{border-left:4px solid var(--acc);padding:6px 0 6px 18px;font-size:19px;font-style:italic;margin:22px 0;color:#e6e0f2}
+
+/* steps */
+.steps{display:grid;gap:14px;margin-top:22px}
+.step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step .n{flex:none;width:42px;height:42px;border-radius:12px;background:var(--acc);display:grid;place-items:center;font-family:Anton,sans-serif;font-size:22px}
+
+/* offer */
+.offer{background:linear-gradient(160deg,#2a1d4a,#17131f);border:2px solid var(--acc);border-radius:20px;padding:28px 22px;position:relative}
+.offer .ribbon{position:absolute;top:-14px;left:22px;background:var(--warn);color:#2a1a00;font-weight:800;font-size:13px;padding:5px 12px;border-radius:8px;letter-spacing:1px}
+.offer .price{font-family:Anton,sans-serif;font-size:42px;margin:6px 0 4px}
+.offer .price s{color:var(--mut);font-size:26px;margin-right:8px}
+
+/* gym */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.feat .ic{font-size:26px;margin-bottom:6px}
+.feat p{font-size:14px;color:var(--mut)}
+
+/* placeholder */
+.ph{border:2px dashed var(--warn);background:rgba(251,191,36,.06);border-radius:14px;padding:18px;color:#fde9b0;font-size:15px}
+.ph b{color:var(--warn)}
+.testi{display:grid;gap:14px;margin-top:22px}
+.testi .ph{min-height:150px;display:flex;flex-direction:column;justify-content:center}
+
+/* pricing */
+.price-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
+.price-box h3{display:flex;justify-content:space-between;gap:10px}
+.price-box + .price-box{margin-top:12px}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:10px}
+summary{cursor:pointer;padding:16px 44px 16px 18px;font-weight:600;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:24px;color:var(--acc2)}
+details[open] summary::after{content:"–"}
+details p{padding:0 18px 18px;color:var(--mut)}
+
+/* final */
+.final{text-align:center;background:radial-gradient(100% 80% at 50% 100%,rgba(139,92,246,.25),transparent 70%)}
+.final p.lead{margin:14px 0 26px;font-size:18px}
+
+footer{padding:32px 0 20px;font-size:13px;color:var(--mut);text-align:center}
+footer a{color:var(--acc2)}
+footer p+p{margin-top:8px}
+
+/* sticky bottom CTA */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(14,13,18,.95);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.sticky .btn{max-width:680px;margin:0 auto;padding:15px;font-size:17px}
+
+@media (min-width:720px){
+  .hero-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;max-width:1040px}
+  .hero-img{margin:0}
+  .testi{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- WhatsApp icon (reused) -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.5 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.5z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo">COACH AM<small>Personal Trainer · Semenyih</small></div>
+    <a class="mini wa-link" href="#" data-msg="hero">WhatsApp</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-wrap">
+    <div>
+      <span class="loc">📍 Anytime Fitness EcoHill Mall, Semenyih</span>
+      <h1>Umur 30, 40, 50+?<br><span class="hl">Badan Masih Boleh Berubah.</span></h1>
+      <p class="lead">Turun perut, kuatkan badan dan rasa sihat semula, dengan coach yang <b>pantau setiap gerakan anda</b>. Tak perlu pernah masuk gym. Tak perlu takut cedera.</p>
+      <a class="btn wa-link" href="#" data-msg="hero"><svg><use href="#wa"/></svg>Tempah Konsultasi PERCUMA</a>
+      <p class="btn-note">Body assessment + perbincangan goal. Tiada caj, tiada paksaan.</p>
+      <div class="badges">
+        <span>✅ Certified Trainer</span><span>🕐 Gym buka 24/7</span><span>🔒 Sekuriti 24 jam</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="assets/after.jpg" alt="Coach Am selepas transformasi">
+      <span class="tag">Coach Am · Anytime Fitness EcoHill</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Adakah ini anda?</span>
+    <h2>Dah lama nak mula, <span class="hl">tapi…</span></h2>
+    <ul class="checks">
+      <li>Perut makin buncit, baju dan seluar makin ketat</li>
+      <li>Cepat penat, naik tangga pun dah semput</li>
+      <li>Sakit belakang, lutut atau bahu, takut nak angkat berat</li>
+      <li>Doktor dah tegur pasal gula, darah tinggi atau kolesterol</li>
+      <li>Segan masuk gym, tak tahu nak guna mesin apa</li>
+      <li>Dah cuba sendiri, tapi tak konsisten dan tak nampak hasil</li>
+    </ul>
+    <p>Masalahnya bukan umur, dan bukan sebab anda malas. Selalunya sebab <b>tak ada pelan yang betul dan tak ada orang yang pantau</b>. Itulah kerja saya.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Kenal Coach Am</span>
+    <h2>Saya pun pernah <span class="hl">mula dari kosong.</span></h2>
+    <div class="ba">
+      <figure><img src="assets/before.jpg" alt="Coach Am semasa mula"><figcaption>Masa Mula</figcaption></figure>
+      <figure><img src="assets/after.jpg" alt="Coach Am sekarang"><figcaption>Sekarang</figcaption></figure>
+    </div>
+    <p>Masa saya mula dulu, saya tak macam orang lain. Badan kurus, tak ada goal yang jelas, dan tak tahu pun macam mana nak latih badan dengan betul.</p>
+    <p>Saya belajar, cuba, dan ulang. Pelan latihan, pemakanan, dan paling penting <b>konsisten</b>. Sekarang saya ialah <b>certified trainer di Anytime Fitness EcoHill Mall</b>, dan saya bantu orang lain lalui perjalanan yang sama, dengan lebih cepat dan selamat.</p>
+    <p class="quote">"Saya tak akan suruh anda buat benda yang saya sendiri tak pernah buat."</p>
+    <p class="mut" style="font-size:14px">Tengok perjalanan saya di TikTok: <a href="https://www.tiktok.com/@mingfitness" target="_blank" rel="noopener">@mingfitness</a></p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Apa anda dapat</span>
+    <h2>Coaching <span class="hl">one-to-one</span>, bukan main agak</h2>
+    <ul class="checks good">
+      <li><b>Pelan latihan ikut badan anda</b>: umur, tahap fitness dan sejarah kecederaan diambil kira</li>
+      <li><b>Saya pantau setiap sesi</b>: teknik betul, beban sesuai, risiko cedera minimum</li>
+      <li><b>Panduan pemakanan mudah</b>: masih boleh makan nasi, tak perlu diet ekstrem</li>
+      <li><b>Progress diukur</b>: berat, lilitan perut dan kekuatan, supaya anda nampak hasil</li>
+      <li><b>Sokongan WhatsApp</b>: ada soalan, terus tanya coach</li>
+    </ul>
+
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h3>WhatsApp Coach Am</h3><p class="mut">Klik butang, beritahu goal anda. Saya akan balas dan aturkan masa.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Konsultasi & body assessment</h3><p class="mut">Jumpa di gym. Kita check badan anda dan bincang goal. PERCUMA.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Mula latihan</h3><p class="mut">Kalau anda setuju, kita pilih pakej yang sesuai dan mula transform.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section>
+  <div class="wrap">
+    <div class="offer">
+      <span class="ribbon">TAWARAN IKLAN</span>
+      <span class="eyebrow">Konsultasi & Body Assessment</span>
+      <div class="price"><s>RM??</s>PERCUMA</div>
+      <p class="mut" style="font-size:14px">⚠️ <i>Nilai "RM??" perlu disahkan, atau buang harga coret ini.</i></p>
+      <ul class="checks good">
+        <li>Timbang berat & ukur komposisi badan</li>
+        <li>Semak postur, pergerakan & masalah sendi</li>
+        <li>Bincang goal & sasaran yang realistik</li>
+        <li>Cadangan pelan latihan untuk anda</li>
+      </ul>
+      <a class="btn wa-link" href="#" data-msg="offer"><svg><use href="#wa"/></svg>Saya Nak Slot Konsultasi</a>
+      <p class="btn-note">Slot terhad setiap minggu, sebab saya pantau setiap client sendiri.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GYM -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Tempat latihan</span>
+    <h2>Anytime Fitness <span class="hl">EcoHill Mall</span></h2>
+    <p>Satu-satunya Anytime Fitness di Semenyih, di Setia EcoHill Walk Mall.</p>
+    <div class="grid2">
+      <div class="feat"><div class="ic">🕐</div><h3>Buka 24/7</h3><p>Sibuk kerja? Datang awal pagi atau lewat malam.</p></div>
+      <div class="feat"><div class="ic">🔒</div><h3>Sekuriti 24 jam</h3><p>Selamat dan selesa pada bila-bila masa.</p></div>
+      <div class="feat"><div class="ic">🚗</div><h3>Parking mudah</h3><p>Terus di dalam mall.</p></div>
+      <div class="feat"><div class="ic">🚿</div><h3>Shower private</h3><p>Lepas latihan, terus ke pejabat.</p></div>
+      <div class="feat"><div class="ic">🏋️</div><h3>Peralatan lengkap</h3><p>Cardio, mesin, free weights, TRX.</p></div>
+      <div class="feat"><div class="ic">🌏</div><h3>6,000+ gym</h3><p>Akses Anytime Fitness seluruh dunia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Hasil client</span>
+    <h2>Apa kata <span class="hl">mereka</span></h2>
+    <div class="testi">
+      <div class="ph"><b>⚠️ TESTIMONI 1</b><br>Gambar before/after + nama/inisial, umur, hasil (contoh: "turun 6kg dalam 2 bulan") + ayat client.</div>
+      <div class="ph"><b>⚠️ TESTIMONI 2</b><br>Screenshot chat WhatsApp client (sorok nombor telefon).</div>
+      <div class="ph"><b>⚠️ TESTIMONI 3</b><br>Video testimoni pendek, atau gambar client semasa latihan.</div>
+      <div class="ph"><b>⚠️ TESTIMONI 4</b><br>Sebaiknya client berumur 35+, supaya sasaran iklan rasa "dia macam aku".</div>
+    </div>
+    <p class="mut" style="font-size:13px;margin-top:14px">*Hasil berbeza mengikut individu.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Pelaburan</span>
+    <h2>Berapa <span class="hl">harganya?</span></h2>
+    <p>Setiap orang lain goal dan jadualnya, jadi saya cadangkan pakej selepas konsultasi. Secara umum, ada dua bahagian:</p>
+    <div class="price-box">
+      <h3><span>1. Membership Gym</span><span class="hl">⚠️ RM___/bulan</span></h3>
+      <p class="mut">Akses Anytime Fitness 24/7. ⚠️ <i>Sahkan: yuran bulanan, joining fee / kad akses, kontrak minimum.</i></p>
+    </div>
+    <div class="price-box">
+      <h3><span>2. Personal Training</span><span class="hl">⚠️ dari RM___</span></h3>
+      <p class="mut">Sesi one-to-one bersama Coach Am. ⚠️ <i>Sahkan: pakej (8/12/24 sesi?), harga setiap pakej, tempoh sah.</i></p>
+    </div>
+    <a class="btn wa-link" href="#" data-msg="price" style="margin-top:20px"><svg><use href="#wa"/></svg>WhatsApp Untuk Harga Penuh</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Soalan lazim</span>
+    <h2>Masih <span class="hl">ragu-ragu?</span></h2>
+    <details><summary>Saya tak pernah masuk gym langsung. Boleh ke?</summary><p>Boleh, dan memang ramai yang mula dari kosong. Saya ajar dari asas: cara guna mesin, teknik betul dan berapa berat yang sesuai.</p></details>
+    <details><summary>Umur saya 50 ke atas. Tak terlambat ke?</summary><p>Tak terlambat. Latihan kekuatan sangat penting bila umur meningkat, untuk tulang, sendi dan tenaga. Program disesuaikan dengan tahap anda, bukan ikut budak muda.</p></details>
+    <details><summary>Saya ada sakit lutut / belakang / darah tinggi.</summary><p>Beritahu semasa konsultasi. Saya akan pilih latihan yang sesuai dan elak gerakan yang berisiko. Kalau ada masalah kesihatan serius, dapatkan nasihat doktor dahulu.</p></details>
+    <details><summary>Konsultasi percuma tu betul-betul percuma?</summary><p>Ya. Tiada caj dan tiada paksaan untuk sign up. Kalau rasa sesuai, baru kita bincang pakej.</p></details>
+    <details><summary>Kena ambil membership gym juga ke?</summary><p>⚠️ <i>Sahkan dengan pihak gym. Selalunya ya, latihan PT dibuat di dalam gym dan perlukan membership.</i></p></details>
+    <details><summary>Bila waktu latihan?</summary><p>Gym buka 24 jam. Waktu sesi PT kita aturkan ikut jadual anda dan slot yang ada.</p></details>
+    <details><summary>Lelaki je ke?</summary><p>Tidak. Lelaki dan perempuan dialu-alukan.</p></details>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>Mula hari ini.<br><span class="hl">Badan anda akan berterima kasih.</span></h2>
+    <p class="lead">Satu mesej WhatsApp je. Konsultasi & body assessment <b>PERCUMA</b> bersama Coach Am.</p>
+    <a class="btn wa-link" href="#" data-msg="final"><svg><use href="#wa"/></svg>WhatsApp Coach Am Sekarang</a>
+    <p class="btn-note">📍 Anytime Fitness EcoHill Mall, Setia EcoHill Walk, Semenyih</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Coach Am</b>, Certified Personal Trainer di Anytime Fitness EcoHill Mall, Semenyih.</p>
+    <p>TikTok: <a href="https://www.tiktok.com/@mingfitness" target="_blank" rel="noopener">@mingfitness</a></p>
+    <p>Hasil berbeza mengikut individu. Dapatkan nasihat doktor sebelum memulakan program senaman jika anda mempunyai masalah kesihatan.</p>
+    <p>Laman ini bukan sebahagian daripada laman web Facebook atau Meta Platforms, Inc.</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn wa-link" href="#" data-msg="sticky"><svg><use href="#wa"/></svg>Tempah Konsultasi PERCUMA</a>
+</div>
+
+<script>
+  // Nombor WhatsApp Coach Am (format antarabangsa, tanpa + atau 0 di depan)
+  var WA_NUMBER = "601111221417";
+  var MSGS = {
+    hero:   "Hi Coach Am, saya nampak iklan. Saya nak tempah konsultasi & body assessment PERCUMA.",
+    offer:  "Hi Coach Am, saya nak slot konsultasi & body assessment PERCUMA.",
+    price:  "Hi Coach Am, saya nak tahu harga membership & pakej personal training.",
+    final:  "Hi Coach Am, saya nak mula. Boleh saya tempah konsultasi PERCUMA?",
+    sticky: "Hi Coach Am, saya nak tempah konsultasi & body assessment PERCUMA."
+  };
+  document.querySelectorAll(".wa-link").forEach(function (a) {
+    var msg = MSGS[a.dataset.msg] || MSGS.hero;
+    a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.addEventListener("click", function () {
+      if (window.fbq) fbq("track", "Lead", { content_name: a.dataset.msg });
+    });
+  });
+</script>
+</body>
+</html>
