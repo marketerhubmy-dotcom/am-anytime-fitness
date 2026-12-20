@@ -125,7 +125,8 @@ footer a{color:var(--acc2)}
 footer p+p{margin-top:8px}
 
 /* sticky bottom CTA */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(14,13,18,.95);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(14,13,18,.95);border-top:1px solid var(--line);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .3s ease}
+.sticky.show{transform:none}
 .sticky .btn{max-width:680px;margin:0 auto;padding:15px;font-size:17px}
 
 @media (min-width:720px){
@@ -156,7 +157,7 @@ footer p+p{margin-top:8px}
       <span class="loc">📍 Anytime Fitness EcoHill Mall, Semenyih</span>
       <h1>Umur 30, 40, 50+?<br><span class="hl">Badan Masih Boleh Berubah.</span></h1>
       <p class="lead">Turun perut, kuatkan badan dan rasa sihat semula, dengan coach yang <b>pantau setiap gerakan anda</b>. Tak perlu pernah masuk gym. Tak perlu takut cedera.</p>
-      <a class="btn wa-link" href="#" data-msg="hero"><svg><use href="#wa"/></svg>Tempah Konsultasi PERCUMA</a>
+      <a class="btn wa-link" id="hero-cta" href="#" data-msg="hero"><svg><use href="#wa"/></svg>Tempah Konsultasi PERCUMA</a>
       <p class="btn-note">Body assessment + perbincangan goal. Tiada caj, tiada paksaan.</p>
       <div class="badges">
         <span>✅ Certified Trainer</span><span>🕐 Gym buka 24/7</span><span>🔒 Sekuriti 24 jam</span>
@@ -350,6 +351,18 @@ footer p+p{margin-top:8px}
       if (window.fbq) fbq("track", "Lead", { content_name: a.dataset.msg });
     });
   });
+
+  // Butang bawah hanya muncul selepas butang hero hilang dari skrin
+  var sticky = document.querySelector(".sticky");
+  var heroCta = document.getElementById("hero-cta");
+  if ("IntersectionObserver" in window && heroCta) {
+    new IntersectionObserver(function (e) {
+      var passed = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+      sticky.classList.toggle("show", passed);
+    }).observe(heroCta);
+  } else {
+    sticky.classList.add("show");
+  }
 </script>
 </body>
 </html>
