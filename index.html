@@ -67,42 +67,42 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Saya tak pernah masuk gym langsung. Boleh ke?",
+   "name": "Tak pernah masuk gym. Boleh?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Boleh, dan memang ramai yang mula dari kosong. Saya ajar dari asas: cara guna mesin, teknik betul dan berapa berat yang sesuai."
+    "text": "Boleh. Saya ajar dari asas: guna mesin, teknik dan berat yang sesuai."
    }
   },
   {
    "@type": "Question",
-   "name": "Umur saya 50 ke atas. Tak terlambat ke?",
+   "name": "Umur 50+. Dah terlambat?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Tak terlambat. Latihan kekuatan sangat penting bila umur meningkat, untuk tulang, sendi dan tenaga. Program disesuaikan dengan tahap anda, bukan ikut budak muda."
+    "text": "Tak. Latihan kekuatan penting untuk tulang, sendi dan tenaga. Program ikut tahap anda."
    }
   },
   {
    "@type": "Question",
-   "name": "Saya ada sakit lutut / belakang / darah tinggi.",
+   "name": "Ada sakit lutut / belakang / darah tinggi?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Beritahu semasa konsultasi. Saya akan pilih latihan yang sesuai dan elak gerakan yang berisiko. Kalau ada masalah kesihatan serius, dapatkan nasihat doktor dahulu."
+    "text": "Beritahu masa konsultasi. Saya pilih latihan yang sesuai. Masalah serius, rujuk doktor dahulu."
    }
   },
   {
    "@type": "Question",
-   "name": "Konsultasi percuma tu betul-betul percuma?",
+   "name": "Konsultasi betul-betul percuma?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Ya. Tiada caj dan tiada paksaan untuk sign up. Kalau rasa sesuai, baru kita bincang pakej."
+    "text": "Ya. Tiada caj, tiada paksaan."
    }
   },
   {
    "@type": "Question",
-   "name": "Kena ambil membership gym juga ke?",
+   "name": "Perlu membership gym?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Latihan dibuat di dalam gym Anytime Fitness EcoHill Mall. Semua pilihan membership dan pakej saya terangkan dengan jelas masa konsultasi, supaya anda boleh buat keputusan tanpa tekanan."
+    "text": "Latihan di Anytime Fitness EcoHill Mall. Pilihan membership & pakej diterangkan masa konsultasi."
    }
   },
   {
@@ -110,15 +110,7 @@
    "name": "Bila waktu latihan?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Gym buka 24 jam. Waktu sesi PT kita aturkan ikut jadual anda dan slot yang ada."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Lelaki je ke?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Tidak. Lelaki dan perempuan dialu-alukan."
+    "text": "Gym buka 24 jam. Sesi diatur ikut jadual anda."
    }
   }
  ]
@@ -128,157 +120,177 @@
 <style>
 @font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin.woff2) format("woff2")}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-var.woff2) format("woff2")}
-:root{
-  --bg:#0e0d12; --bg2:#16141d; --card:#1d1a26; --line:#2c2838;
-  --txt:#f4f2f8; --mut:#a9a3b8;
-  --acc:#8b5cf6; --acc2:#a78bfa;
-  --wa:#25d366; --wa-d:#1da851;
-  --warn:#fbbf24;
-}
+:root{--bg:#0e0d12;--card:#1d1a26;--line:#2c2838;--txt:#f4f2f8;--mut:#a9a3b8;--acc:#8b5cf6;--acc2:#a78bfa;--wa:#25d366;--wa-d:#1da851;--warn:#fbbf24;--bad:#f87171}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;font-size:17px;padding-bottom:84px}
-img{max-width:100%;display:block}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;font-size:17px;padding-bottom:84px}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
-section{padding:64px 0;border-bottom:1px solid var(--line)}
-h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.1;text-transform:uppercase}
-h1{font-size:clamp(38px,9vw,60px)}
-h2{font-size:clamp(30px,7vw,44px);margin-bottom:18px}
-h3{font-size:19px;font-weight:800;margin-bottom:6px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.08;text-transform:uppercase}
+h1{font-size:clamp(42px,11vw,68px)}
+h2{font-size:clamp(30px,8vw,44px);margin-bottom:22px}
 .hl{color:var(--acc2)}
-.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--acc2);margin-bottom:12px}
-p+p{margin-top:12px}
-.mut{color:var(--mut)}
+.eyebrow{display:block;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--acc2);margin-bottom:10px}
+.center{text-align:center}
+.big{font-size:20px;font-weight:600;margin-top:22px}
+.mut{color:var(--mut)}.small{font-size:14px;margin-top:8px}.tiny{font-size:12px;margin-top:14px}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* buttons */
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px 22px;border-radius:14px;background:var(--wa);color:#05210f;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 8px 24px rgba(37,211,102,.25);transition:transform .15s,background .15s}
 .btn:hover{background:var(--wa-d);transform:translateY(-2px)}
-.btn svg{width:24px;height:24px;flex:none}
+.btn>svg{width:24px;height:24px;flex:none;fill:currentColor}
 .btn-note{text-align:center;font-size:14px;color:var(--mut);margin-top:10px}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:20;background:rgba(14,13,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(14,13,18,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{font-family:Anton,sans-serif;font-size:24px;letter-spacing:1px}
 .logo small{display:block;font-family:Inter,sans-serif;font-size:11px;color:var(--mut);letter-spacing:.5px;margin-top:-4px}
 .top a.mini{background:var(--wa);color:#05210f;font-weight:800;font-size:14px;padding:9px 14px;border-radius:10px;text-decoration:none}
 
-/* hero */
-.hero{padding:40px 0 56px;background:radial-gradient(120% 80% at 50% 0%,rgba(139,92,246,.28),transparent 70%)}
-.hero .loc{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:13px;color:var(--mut);margin-bottom:18px}
-.hero p.lead{font-size:19px;margin:18px 0 26px;color:#dcd7e6}
-.hero-img{margin:28px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:4/5;max-height:520px}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-img .tag{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.7);padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.badges span{font-size:13px;background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+/* hero: full photo with text over it */
+.hero{position:relative;padding:0;min-height:calc(100svh - 60px);display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,18,.1) 0%,rgba(14,13,18,.35) 35%,rgba(14,13,18,.92) 68%,var(--bg) 100%)}
+.hero-inner{position:relative;z-index:1;padding-top:40vh;padding-bottom:36px;width:100%}
+.loc{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);padding:6px 12px;border-radius:99px;font-size:13px;margin-bottom:14px}
+.loc svg.ic{width:15px;height:15px}
+.lead{font-size:18px;margin:14px 0 22px;color:#e6e0f2}
+.chips{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chips span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:rgba(29,26,38,.85);border:1px solid var(--line);padding:7px 11px;border-radius:99px}
+.chips svg.ic{width:16px;height:16px;color:var(--acc2)}
 
-/* pain */
-.checks{list-style:none;display:grid;gap:12px;margin:22px 0}
-.checks li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 50px;position:relative}
-.checks li::before{content:"✕";position:absolute;left:16px;top:13px;width:24px;height:24px;border-radius:50%;background:#3b1d2a;color:#f87171;font-weight:800;font-size:13px;display:grid;place-items:center}
-.checks.good li::before{content:"✓";background:#123222;color:var(--wa)}
+/* photos with caption */
+.photo{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-bottom:20px}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:Anton,sans-serif;font-size:clamp(24px,6.5vw,34px);text-transform:uppercase;line-height:1.1}
+
+/* icon grids */
+.icons4,.icons3{display:grid;gap:10px}
+.icons4{grid-template-columns:1fr 1fr}
+.icons3{grid-template-columns:repeat(3,1fr)}
+.icons4>div,.icons3>div{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 8px;font-size:14px;font-weight:600}
+.icons4 svg.ic,.icons3 svg.ic{width:30px;height:30px;color:var(--acc2)}
+svg.ic.bad{color:var(--bad)!important}
+svg.ic.good{color:var(--wa)!important}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.tiles svg.ic{width:28px;height:28px;color:var(--acc2);margin-bottom:6px}
+.tiles b{font-size:15px}
+.tiles span{font-size:13px;color:var(--mut)}
+
+.compare{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.crow{display:grid;grid-template-columns:1fr 70px 90px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);font-size:15px}
+.crow:first-child{border-top:0}
+.crow span:not(:first-child){display:flex;justify-content:center}
+.chead{background:var(--card);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+.chead span:last-child{color:var(--acc2)}
+.crow span:last-child{background:rgba(139,92,246,.12);margin:-12px 0;padding:12px 0}
+svg.ic.no{color:var(--bad)}svg.ic.yes{color:var(--wa)}
 
 /* story */
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
-.ba figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:3/4.5;background:var(--card)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.ba figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:3/4.3;background:var(--card)}
 .ba img{width:100%;height:100%;object-fit:cover}
-.ba figcaption{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.75);font-size:12px;font-weight:800;letter-spacing:1px;padding:5px 10px;border-radius:6px;text-transform:uppercase}
+.ba figcaption,.tphoto figcaption span{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.75);font-size:11px;font-weight:800;letter-spacing:1px;padding:4px 9px;border-radius:6px;text-transform:uppercase}
 .ba figure:last-child figcaption{background:var(--acc)}
-.quote{border-left:4px solid var(--acc);padding:6px 0 6px 18px;font-size:19px;font-style:italic;margin:22px 0;color:#e6e0f2}
+
+/* testimonials */
+.testi{display:grid;gap:14px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stars{color:var(--warn);letter-spacing:3px;margin-bottom:8px}
+.tq{font-size:18px;font-style:italic;color:#ece6f7}
+.who{display:flex;gap:8px;align-items:baseline;margin-top:12px}
+.who span{font-size:13px;color:var(--mut)}
+.proof summary{cursor:pointer;margin-top:10px;font-size:14px;color:var(--acc2);list-style:none}
+.proof summary::-webkit-details-marker{display:none}
+.proof img{border-radius:12px;margin-top:8px}
+.tphoto{position:relative;border-radius:12px;overflow:hidden}
+.tphoto img{width:100%}
+.tphoto figcaption span{position:absolute}
+.tphoto figcaption span:last-child{left:auto;right:10px;background:var(--acc)}
 
 /* steps */
-.steps{display:grid;gap:14px;margin-top:22px}
-.step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.step .n{flex:none;width:42px;height:42px;border-radius:12px;background:var(--acc);display:grid;place-items:center;font-family:Anton,sans-serif;font-size:22px}
+.steps{display:grid;gap:10px}
+.step{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.step .n{width:46px;height:46px;border-radius:12px;background:var(--acc);display:grid;place-items:center;flex:none}
+.step b{display:block}
+.step span{font-size:14px;color:var(--mut)}
 
 /* offer */
-.offer{background:linear-gradient(160deg,#2a1d4a,#17131f);border:2px solid var(--acc);border-radius:20px;padding:28px 22px;position:relative}
-.offer .ribbon{position:absolute;top:-14px;left:22px;background:var(--warn);color:#2a1a00;font-weight:800;font-size:13px;padding:5px 12px;border-radius:8px;letter-spacing:1px}
-.offer .price{font-family:Anton,sans-serif;font-size:42px;margin:6px 0 4px}
-.offer .price s{color:var(--mut);font-size:26px;margin-right:8px}
+.offer{background:linear-gradient(160deg,#2a1d4a,#17131f);border:2px solid var(--acc);border-radius:20px;padding:28px 22px;position:relative;text-align:center}
+.offer .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--warn);color:#2a1a00;font-weight:800;font-size:13px;padding:5px 12px;border-radius:8px;letter-spacing:1px;white-space:nowrap}
+.offer .price{font-family:Anton,sans-serif;font-size:56px;line-height:1;margin:4px 0 20px}
+.olist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.olist>div{display:flex;align-items:center;gap:8px;text-align:left;background:rgba(0,0,0,.25);border-radius:12px;padding:12px;font-size:14px;font-weight:600}
+.olist svg.ic{color:var(--wa)}
 
-/* gym */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.feat .ic{font-size:26px;margin-bottom:6px}
-.feat p{font-size:14px;color:var(--mut)}
-
-/* placeholder */
-.ph{border:2px dashed var(--warn);background:rgba(251,191,36,.06);border-radius:14px;padding:18px;color:#fde9b0;font-size:15px}
-.ph b{color:var(--warn)}
-.testi{display:grid;gap:14px;margin-top:22px}
-.testi .ph{min-height:150px;display:flex;flex-direction:column;justify-content:center}
-
-/* pricing */
-.price-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
-.price-box h3{display:flex;justify-content:space-between;gap:10px}
-.price-box + .price-box{margin-top:12px}
+.icons3.six>div{padding:14px 6px;font-size:13px}
+.icons3.six svg.ic{width:26px;height:26px}
 
 /* faq */
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:10px}
-summary{cursor:pointer;padding:16px 44px 16px 18px;font-weight:600;list-style:none;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:24px;color:var(--acc2)}
-details[open] summary::after{content:"–"}
+section details>summary{cursor:pointer;padding:16px 44px 16px 18px;font-weight:600;list-style:none;position:relative}
+section details>summary::-webkit-details-marker{display:none}
+section > .wrap > details > summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:24px;color:var(--acc2)}
+section > .wrap > details[open] > summary::after{content:"–"}
 details p{padding:0 18px 18px;color:var(--mut)}
+.proof{background:none;border:0;margin:0}
+.proof summary{padding:0!important}
 
 /* final */
-.final{text-align:center;background:radial-gradient(100% 80% at 50% 100%,rgba(139,92,246,.25),transparent 70%)}
-.final p.lead{margin:14px 0 26px;font-size:18px}
+.final{position:relative;padding:0;overflow:hidden;text-align:center;min-height:560px;display:flex;align-items:flex-end}
+.final-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.final::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,18,.15),rgba(14,13,18,.6) 45%,rgba(14,13,18,.95) 75%)}
+.final-inner{position:relative;z-index:1;padding-bottom:40px;width:100%}
+.final h2{margin-bottom:22px}
 
-footer{padding:32px 0 20px;font-size:13px;color:var(--mut);text-align:center}
+footer{padding:28px 0 20px;font-size:12px;color:var(--mut);text-align:center}
 footer a{color:var(--acc2)}
-footer p+p{margin-top:8px}
+footer p+p{margin-top:6px}
 
-/* hero square photo */
-.hero-img{aspect-ratio:1/1}
-.hero-img img{object-position:center 20%}
-/* why */
-.why{display:grid;gap:12px;margin-top:22px}
-.compare{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.crow{display:grid;grid-template-columns:1fr 72px 92px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);font-size:15px}
-.crow:first-child{border-top:0}
-.crow span:not(:first-child){text-align:center;font-weight:800}
-.chead{background:var(--card);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
-.chead span:last-child{color:var(--acc2)}
-.crow .no{color:#f87171}.crow .yes{color:var(--wa)}
-.crow span:last-child{background:rgba(139,92,246,.12);margin:-12px 0;padding:12px 0}
-/* testimonials */
-.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.stars{color:var(--warn);letter-spacing:3px;margin-bottom:8px}
-.tq{font-size:16px;color:#e6e0f2}
-.who{display:flex;flex-direction:column;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.who span{font-size:13px;color:var(--mut)}
-.proof{margin-top:12px;background:transparent;border:0}
-.proof summary{padding:6px 0;font-size:14px;color:var(--acc2)}
-.proof summary::after{display:none}
-.proof img{border-radius:12px;margin-top:8px}
-.tphoto{position:relative;border-radius:12px;overflow:hidden;margin-bottom:14px}
-.tphoto img{width:100%}
-.tphoto figcaption{position:absolute;left:0;right:0;top:8px;display:grid;grid-template-columns:1fr 1fr;padding:0 8px;pointer-events:none}
-.tphoto figcaption span{justify-self:start;background:rgba(0,0,0,.75);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 8px;border-radius:6px}
-.tphoto figcaption span:last-child{background:var(--acc)}
-@media (min-width:720px){.why{grid-template-columns:1fr 1fr}}
-
-/* sticky bottom CTA */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(14,13,18,.95);border-top:1px solid var(--line);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .3s ease}
 .sticky.show{transform:none}
 .sticky .btn{max-width:680px;margin:0 auto;padding:15px;font-size:17px}
 
 @media (min-width:720px){
-  .hero-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;max-width:1040px}
-  .hero-img{margin:0}
+  .hero{min-height:640px}
+  .hero-inner{padding-top:280px}
   .testi{grid-template-columns:1fr 1fr}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .icons4{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
 <body>
 
-<!-- WhatsApp icon (reused) -->
-<svg width="0" height="0" style="position:absolute">
-  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.5 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.5z"/></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.5 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.5z"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect width="16" height="10" x="2" y="7" rx="2"/><line x1="22" x2="22" y1="11" y2="13"/><line x1="6" x2="6" y1="11" y2="13"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 12 0v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="i-userx" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+  <symbol id="i-dumb" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 </svg>
 
 <header class="top">
@@ -290,20 +302,16 @@ footer p+p{margin-top:8px}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="wrap hero-wrap">
-    <div>
-      <span class="loc">📍 Anytime Fitness EcoHill Mall, Semenyih</span>
-      <h1>Umur 30, 40, 50+?<br><span class="hl">Masih Boleh Jadi Fit &amp; Sihat.</span></h1>
-      <p class="lead">Lebih bertenaga, lebih kuat, dan kurang sakit-sakit badan, dengan coach yang <b>pantau setiap gerakan anda</b>. Tak perlu pernah masuk gym. Tak perlu takut cedera.</p>
-      <a class="btn wa-link" id="hero-cta" href="#" data-msg="hero"><svg><use href="#wa"/></svg>Tempah Konsultasi PERCUMA</a>
-      <p class="btn-note">Fitness assessment + perbincangan goal. Tiada caj, tiada paksaan.</p>
-      <div class="badges">
-        <span>✅ Certified Trainer</span><span>🕐 Gym buka 24/7</span><span>🔒 Sekuriti 24 jam</span>
-      </div>
-    </div>
-    <div class="hero-img">
-      <img src="assets/coach-gym.jpg" alt="Coach Am di gym" width="417" height="430" fetchpriority="high">
-      <span class="tag">Coach Am · Certified Trainer</span>
+  <img class="hero-bg" src="assets/hero.jpg" alt="Lelaki berumur sedang bersenam di gym" width="1080" height="1350" fetchpriority="high">
+  <div class="wrap hero-inner">
+    <span class="loc"><svg class="ic"><use href="#i-pin"/></svg>Anytime Fitness EcoHill Mall, Semenyih</span>
+    <h1>Fit &amp; Sihat<br><span class="hl">Pada Umur 30, 40, 50+</span></h1>
+    <p class="lead">Personal training one-to-one. Selamat, dipantau, ikut tahap anda.</p>
+    <a class="btn wa-link" id="hero-cta" href="#" data-msg="hero"><svg><use href="#wa"/></svg>Tempah Konsultasi PERCUMA</a>
+    <div class="chips">
+      <span><svg class="ic"><use href="#i-award"/></svg>Certified</span>
+      <span><svg class="ic"><use href="#i-clock"/></svg>Gym 24/7</span>
+      <span><svg class="ic"><use href="#i-shield"/></svg>Selamat</span>
     </div>
   </div>
 </section>
@@ -311,42 +319,49 @@ footer p+p{margin-top:8px}
 <!-- PAIN -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">Adakah ini anda?</span>
-    <h2>Dah lama nak mula, <span class="hl">tapi…</span></h2>
-    <ul class="checks">
-      <li>Cepat penat, naik tangga atau main dengan anak pun dah semput</li>
-      <li>Badan rasa kaku, sakit belakang, lutut atau bahu</li>
-      <li>Doktor dah tegur pasal gula, darah tinggi atau kolesterol</li>
-      <li>Selalu rasa letih dan tak bertenaga walaupun cukup rehat</li>
-      <li>Segan masuk gym, tak tahu nak guna mesin apa</li>
-      <li>Dah cuba sendiri, tapi tak konsisten dan cepat putus asa</li>
-    </ul>
-    <p>Masalahnya bukan umur, dan bukan sebab anda malas. Selalunya sebab <b>tak ada pelan yang betul dan tak ada orang yang pantau</b>. Itulah kerja saya.</p>
+    <figure class="photo"><img src="assets/pain.jpg" alt="Lelaki letih memegang belakang semasa naik tangga" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Dah lama rasa macam ni?</figcaption></figure>
+    <div class="icons4">
+      <div><svg class="ic bad"><use href="#i-battery"/></svg>Cepat penat</div>
+      <div><svg class="ic bad"><use href="#i-activity"/></svg>Sakit sendi</div>
+      <div><svg class="ic bad"><use href="#i-steth"/></svg>Ditegur doktor</div>
+      <div><svg class="ic bad"><use href="#i-userx"/></svg>Segan ke gym</div>
+    </div>
+    <p class="center big">Bukan sebab umur. <b class="hl">Sebab tiada pelan &amp; tiada yang pantau.</b></p>
   </div>
 </section>
 
-<!-- WHY COACH AM -->
+<!-- DREAM -->
+<section class="dream">
+  <div class="wrap">
+    <figure class="photo"><img src="assets/family.jpg" alt="Bapa bermain bola bersama anak-anak di taman" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Bayangkan diri anda 6 bulan lagi…</figcaption></figure>
+    <div class="icons3">
+      <div><svg class="ic good"><use href="#i-zap"/></svg>Lebih bertenaga</div>
+      <div><svg class="ic good"><use href="#i-heart"/></svg>Lebih sihat</div>
+      <div><svg class="ic good"><use href="#i-smile"/></svg>Lebih yakin</div>
+    </div>
+    <p class="center big">Untuk diri anda. <b class="hl">Untuk keluarga.</b></p>
+  </div>
+</section>
+
+<!-- WHY -->
 <section>
   <div class="wrap">
     <span class="eyebrow">Kenapa Coach Am?</span>
     <h2>Bukan sekadar <span class="hl">kira rep.</span></h2>
-    <div class="why">
-      <div class="feat"><div class="ic">🛡️</div><h3>Keselamatan dulu</h3><p>Setiap latihan disesuaikan dengan umur, sendi dan tahap anda. Saya pantau teknik setiap rep, supaya anda jadi kuat tanpa cedera.</p></div>
-      <div class="feat"><div class="ic">🤝</div><h3>Sabar dengan beginner</h3><p>Tak pernah masuk gym? Tak apa. Saya ajar dari asas, satu langkah demi satu langkah. Tak ada sebab untuk rasa malu.</p></div>
-      <div class="feat"><div class="ic">📋</div><h3>Pelan ikut hidup anda</h3><p>Kerja, keluarga, makan nasi: semua diambil kira. Pelan yang realistik ialah pelan yang anda boleh teruskan.</p></div>
-      <div class="feat"><div class="ic">📱</div><h3>Ada di luar sesi</h3><p>Saya follow up melalui WhatsApp supaya anda kekal bermotivasi dan konsisten, bukan hanya semasa di gym.</p></div>
-      <div class="feat"><div class="ic">📈</div><h3>Progress yang anda rasa</h3><p>Kita ukur stamina, kekuatan dan pergerakan, supaya anda nampak dan rasa sendiri perubahannya.</p></div>
-      <div class="feat"><div class="ic">💪</div><h3>Saya pernah lalui</h3><p>Saya sendiri mula dari kosong. Saya faham susahnya nak mula dan susahnya nak konsisten.</p></div>
+    <div class="tiles">
+      <div><svg class="ic"><use href="#i-shield"/></svg><b>Keselamatan dulu</b><span>Teknik dipantau setiap rep</span></div>
+      <div><svg class="ic"><use href="#i-users"/></svg><b>Sabar</b><span>Mesra beginner &amp; berumur</span></div>
+      <div><svg class="ic"><use href="#i-clip"/></svg><b>Pelan realistik</b><span>Ikut kerja &amp; keluarga</span></div>
+      <div><svg class="ic"><use href="#i-msg"/></svg><b>Follow up</b><span>Sokongan WhatsApp</span></div>
+      <div><svg class="ic"><use href="#i-trend"/></svg><b>Progress diukur</b><span>Stamina &amp; kekuatan</span></div>
+      <div><svg class="ic"><use href="#i-award"/></svg><b>Pernah lalui</b><span>Mula dari kosong</span></div>
     </div>
-
-    <h3 style="margin-top:34px;font-size:22px">Latihan sendiri vs dengan Coach Am</h3>
     <div class="compare">
       <div class="crow chead"><span></span><span>Sendiri</span><span>Coach Am</span></div>
-      <div class="crow"><span>Tahu nak buat latihan apa</span><span class="no">✕</span><span class="yes">✓</span></div>
-      <div class="crow"><span>Teknik betul, risiko cedera rendah</span><span class="no">✕</span><span class="yes">✓</span></div>
-      <div class="crow"><span>Program ikut umur & tahap</span><span class="no">✕</span><span class="yes">✓</span></div>
-      <div class="crow"><span>Ada orang pastikan anda datang</span><span class="no">✕</span><span class="yes">✓</span></div>
-      <div class="crow"><span>Progress dipantau</span><span class="no">✕</span><span class="yes">✓</span></div>
+      <div class="crow"><span>Tahu nak buat apa</span><span><svg class="ic no"><use href="#i-x"/></svg></span><span><svg class="ic yes"><use href="#i-check"/></svg></span></div>
+      <div class="crow"><span>Teknik selamat</span><span><svg class="ic no"><use href="#i-x"/></svg></span><span><svg class="ic yes"><use href="#i-check"/></svg></span></div>
+      <div class="crow"><span>Ikut umur &amp; tahap</span><span><svg class="ic no"><use href="#i-x"/></svg></span><span><svg class="ic yes"><use href="#i-check"/></svg></span></div>
+      <div class="crow"><span>Kekal konsisten</span><span><svg class="ic no"><use href="#i-x"/></svg></span><span><svg class="ic yes"><use href="#i-check"/></svg></span></div>
     </div>
   </div>
 </section>
@@ -355,15 +370,13 @@ footer p+p{margin-top:8px}
 <section>
   <div class="wrap">
     <span class="eyebrow">Kenal Coach Am</span>
-    <h2>Saya pun pernah <span class="hl">mula dari kosong.</span></h2>
+    <h2>Saya pun <span class="hl">mula dari kosong.</span></h2>
     <div class="ba">
       <figure><img src="assets/before.jpg" alt="Coach Am semasa mula" width="417" height="635" loading="lazy" decoding="async"><figcaption>Masa Mula</figcaption></figure>
       <figure><img src="assets/after.jpg" alt="Coach Am sekarang" width="417" height="675" loading="lazy" decoding="async"><figcaption>Sekarang</figcaption></figure>
     </div>
-    <p>Masa saya mula dulu, saya tak ada goal yang jelas, stamina lemah, dan tak tahu pun macam mana nak latih badan dengan betul.</p>
-    <p>Apa yang mengubah saya bukan latihan yang ekstrem, tapi <b>disiplin dan konsisten</b>, sikit demi sikit. Sekarang saya ialah <b>certified trainer di Anytime Fitness EcoHill Mall</b>, dan saya bantu orang lain bina tabiat sihat yang sama, dengan cara yang selamat.</p>
-    <p class="quote">"Saya tak akan suruh anda buat benda yang saya sendiri tak pernah buat."</p>
-    <p class="mut" style="font-size:14px">Tengok perjalanan saya di TikTok: <a href="https://www.tiktok.com/@mingfitness" target="_blank" rel="noopener">@mingfitness</a></p>
+    <p class="center">Disiplin &amp; konsisten, sikit demi sikit. Kini <b>certified trainer</b> di Anytime Fitness EcoHill.</p>
+    <p class="center mut small">TikTok: <a href="https://www.tiktok.com/@mingfitness" target="_blank" rel="noopener">@mingfitness</a></p>
   </div>
 </section>
 
@@ -375,38 +388,28 @@ footer p+p{margin-top:8px}
     <div class="testi">
       <div class="tcard">
         <div class="stars">★★★★★</div>
-        <p class="tq">"He guides me properly throughout every workout, explains the techniques clearly and always makes sure I'm doing the exercises correctly. He is <b>patient, motivating</b> and knows how to push me to do better while keeping my training <b>comfortable and safe</b>."</p>
-        <p class="tq">"Not only does he focus on training, but he also makes sure I <b>stay motivated and consistent</b>. Highly recommended for anyone looking for a coach who genuinely cares about their clients' progress."</p>
-        <div class="who"><b>Subatra</b><span>Client PT Coach Am</span></div>
-        <details class="proof"><summary>Lihat mesej asal</summary><img src="assets/testi-subatra.jpg" alt="Mesej WhatsApp asal daripada Subatra" width="614" height="772" loading="lazy" decoding="async"></details>
+        <p class="tq">"Patient, motivating… keeping my training <b>comfortable and safe</b>. He makes sure I <b>stay motivated and consistent</b>."</p>
+        <div class="who"><b>Subatra</b><span>Client PT</span></div>
+        <details class="proof"><summary>Lihat mesej penuh</summary><img src="assets/testi-subatra.jpg" alt="Mesej WhatsApp asal daripada Subatra" width="614" height="772" loading="lazy" decoding="async"></details>
       </div>
       <div class="tcard">
         <figure class="tphoto"><img src="assets/testi-nandha.jpg" alt="Nandha pada hari pertama dan selepas latihan" width="529" height="518" loading="lazy" decoding="async"><figcaption><span>Hari pertama</span><span>Sekarang</span></figcaption></figure>
-        <p class="tq">Nandha hantar gambar ni sendiri kepada saya: <i>"1st day dengan semalam."</i> Hasil datang daripada konsisten berlatih, sesi demi sesi.</p>
-        <div class="who"><b>Nandha</b><span>Client PT Coach Am</span></div>
+        <div class="who"><b>Nandha</b><span>Client PT</span></div>
       </div>
     </div>
-    <p class="mut" style="font-size:13px;margin-top:14px">*Testimoni daripada client sebenar dan dikongsi dengan izin. Hasil berbeza mengikut individu.</p>
+    <p class="mut tiny">*Client sebenar, dikongsi dengan izin. Hasil berbeza mengikut individu.</p>
   </div>
 </section>
 
 <!-- HOW -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">Apa anda dapat</span>
-    <h2>Coaching <span class="hl">one-to-one</span>, bukan main agak</h2>
-    <ul class="checks good">
-      <li><b>Pelan latihan ikut badan anda</b>: umur, tahap fitness dan sejarah kecederaan diambil kira</li>
-      <li><b>Saya pantau setiap sesi</b>: teknik betul, beban sesuai, risiko cedera minimum</li>
-      <li><b>Panduan pemakanan mudah</b>: masih boleh makan nasi, tak perlu diet ekstrem</li>
-      <li><b>Progress diukur</b>: stamina, kekuatan dan pergerakan, supaya anda nampak perubahan</li>
-      <li><b>Sokongan WhatsApp</b>: ada soalan, terus tanya coach</li>
-    </ul>
-
+    <span class="eyebrow">Cara mula</span>
+    <h2>3 langkah <span class="hl">mudah</span></h2>
     <div class="steps">
-      <div class="step"><div class="n">1</div><div><h3>WhatsApp Coach Am</h3><p class="mut">Klik butang, beritahu goal anda. Saya akan balas dan aturkan masa.</p></div></div>
-      <div class="step"><div class="n">2</div><div><h3>Konsultasi & fitness assessment</h3><p class="mut">Jumpa di gym. Kita semak tahap fitness anda dan bincang goal. PERCUMA.</p></div></div>
-      <div class="step"><div class="n">3</div><div><h3>Mula latihan</h3><p class="mut">Kalau anda setuju, kita pilih pakej yang sesuai dan mula.</p></div></div>
+      <div class="step"><div class="n"><svg class="ic"><use href="#i-msg"/></svg></div><div><b>1. WhatsApp</b><span>Beritahu goal anda</span></div></div>
+      <div class="step"><div class="n"><svg class="ic"><use href="#i-gauge"/></svg></div><div><b>2. Assessment</b><span>Di gym, PERCUMA</span></div></div>
+      <div class="step"><div class="n"><svg class="ic"><use href="#i-dumb"/></svg></div><div><b>3. Mula latihan</b><span>Dengan Coach Am</span></div></div>
     </div>
   </div>
 </section>
@@ -416,17 +419,17 @@ footer p+p{margin-top:8px}
   <div class="wrap">
     <div class="offer">
       <span class="ribbon">TAWARAN IKLAN</span>
-      <span class="eyebrow">Konsultasi & Fitness Assessment</span>
+      <span class="eyebrow">Konsultasi &amp; Fitness Assessment</span>
       <div class="price">PERCUMA</div>
       <!-- ⚠️ Bila nilai sebenar diketahui, boleh tambah harga coret: <s>RM__</s> -->
-      <ul class="checks good">
-        <li>Semak tahap stamina & kekuatan asas</li>
-        <li>Semak postur, pergerakan & masalah sendi</li>
-        <li>Timbang berat & ukur komposisi badan</li>
-        <li>Bincang goal & cadangan pelan latihan untuk anda</li>
-      </ul>
-      <a class="btn wa-link" href="#" data-msg="offer"><svg><use href="#wa"/></svg>Saya Nak Slot Konsultasi</a>
-      <p class="btn-note">Slot terhad setiap minggu, sebab saya pantau setiap client sendiri.</p>
+      <div class="olist">
+        <div><svg class="ic"><use href="#i-zap"/></svg>Stamina &amp; kekuatan</div>
+        <div><svg class="ic"><use href="#i-activity"/></svg>Postur &amp; sendi</div>
+        <div><svg class="ic"><use href="#i-gauge"/></svg>Komposisi badan</div>
+        <div><svg class="ic"><use href="#i-target"/></svg>Goal &amp; pelan</div>
+      </div>
+      <a class="btn wa-link" href="#" data-msg="offer"><svg><use href="#wa"/></svg>Saya Nak Slot</a>
+      <p class="btn-note">Slot terhad setiap minggu.</p>
     </div>
   </div>
 </section>
@@ -436,36 +439,29 @@ footer p+p{margin-top:8px}
   <div class="wrap">
     <span class="eyebrow">Tempat latihan</span>
     <h2>Anytime Fitness <span class="hl">EcoHill Mall</span></h2>
-    <p>Satu-satunya Anytime Fitness di Semenyih, di Setia EcoHill Walk Mall.</p>
-    <div class="grid2">
-      <div class="feat"><div class="ic">🕐</div><h3>Buka 24/7</h3><p>Sibuk kerja? Datang awal pagi atau lewat malam.</p></div>
-      <div class="feat"><div class="ic">🔒</div><h3>Sekuriti 24 jam</h3><p>Selamat dan selesa pada bila-bila masa.</p></div>
-      <div class="feat"><div class="ic">🚗</div><h3>Parking mudah</h3><p>Terus di dalam mall.</p></div>
-      <div class="feat"><div class="ic">🚿</div><h3>Shower private</h3><p>Lepas latihan, terus ke pejabat.</p></div>
-      <div class="feat"><div class="ic">🏋️</div><h3>Peralatan lengkap</h3><p>Cardio, mesin, free weights, TRX.</p></div>
-      <div class="feat"><div class="ic">🌏</div><h3>6,000+ gym</h3><p>Akses Anytime Fitness seluruh dunia.</p></div>
+    <figure class="photo"><img src="assets/woman.jpg" alt="Wanita bersenam dengan kettlebell di gym" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Lelaki &amp; perempuan dialu-alukan</figcaption></figure>
+    <div class="icons3 six">
+      <div><svg class="ic"><use href="#i-clock"/></svg>Buka 24/7</div>
+      <div><svg class="ic"><use href="#i-lock"/></svg>Sekuriti 24j</div>
+      <div><svg class="ic"><use href="#i-pin"/></svg>Parking mudah</div>
+      <div><svg class="ic"><use href="#i-drop"/></svg>Shower private</div>
+      <div><svg class="ic"><use href="#i-dumb"/></svg>Alat lengkap</div>
+      <div><svg class="ic"><use href="#i-globe"/></svg>6,000+ gym</div>
     </div>
   </div>
 </section>
 
 <!-- PRICING -->
 <section>
-  <div class="wrap">
-    <span class="eyebrow">Pelaburan</span>
-    <h2>Berapa <span class="hl">harganya?</span></h2>
-    <p>Setiap orang lain goal dan jadualnya, jadi saya tak bagi satu harga untuk semua. Selepas konsultasi percuma, saya cadangkan pakej yang sesuai dengan goal dan bajet anda.</p>
-    <p>Ada dua bahagian: <b>membership gym</b> (akses Anytime Fitness 24/7) dan <b>personal training</b> bersama saya. WhatsApp saya untuk harga penuh. Tiada caj untuk bertanya.</p>
+  <div class="wrap center">
+    <span class="eyebrow">Harga</span>
+    <h2>Pakej ikut <span class="hl">goal &amp; bajet</span></h2>
+    <p>Membership gym + personal training. Dicadangkan selepas konsultasi.</p>
     <!-- ⚠️ DISOROK SEMENTARA: kotak harga membership & PT, buka bila harga disahkan
-    <div class="price-box">
-      <h3><span>1. Membership Gym</span><span class="hl">⚠️ RM___/bulan</span></h3>
-      <p class="mut">Akses Anytime Fitness 24/7. ⚠️ <i>Sahkan: yuran bulanan, joining fee / kad akses, kontrak minimum.</i></p>
-    </div>
-    <div class="price-box">
-      <h3><span>2. Personal Training</span><span class="hl">⚠️ dari RM___</span></h3>
-      <p class="mut">Sesi one-to-one bersama Coach Am. ⚠️ <i>Sahkan: pakej (8/12/24 sesi?), harga setiap pakej, tempoh sah.</i></p>
-    </div>
+    <div class="price-box"><h3><span>1. Membership Gym</span><span class="hl">RM___/bulan</span></h3></div>
+    <div class="price-box"><h3><span>2. Personal Training</span><span class="hl">dari RM___</span></h3></div>
     -->
-    <a class="btn wa-link" href="#" data-msg="price" style="margin-top:20px"><svg><use href="#wa"/></svg>WhatsApp Untuk Harga Penuh</a>
+    <a class="btn wa-link" href="#" data-msg="price" style="margin-top:20px"><svg><use href="#wa"/></svg>WhatsApp Untuk Harga</a>
   </div>
 </section>
 
@@ -474,23 +470,22 @@ footer p+p{margin-top:8px}
   <div class="wrap">
     <span class="eyebrow">Soalan lazim</span>
     <h2>Masih <span class="hl">ragu-ragu?</span></h2>
-    <details><summary>Saya tak pernah masuk gym langsung. Boleh ke?</summary><p>Boleh, dan memang ramai yang mula dari kosong. Saya ajar dari asas: cara guna mesin, teknik betul dan berapa berat yang sesuai.</p></details>
-    <details><summary>Umur saya 50 ke atas. Tak terlambat ke?</summary><p>Tak terlambat. Latihan kekuatan sangat penting bila umur meningkat, untuk tulang, sendi dan tenaga. Program disesuaikan dengan tahap anda, bukan ikut budak muda.</p></details>
-    <details><summary>Saya ada sakit lutut / belakang / darah tinggi.</summary><p>Beritahu semasa konsultasi. Saya akan pilih latihan yang sesuai dan elak gerakan yang berisiko. Kalau ada masalah kesihatan serius, dapatkan nasihat doktor dahulu.</p></details>
-    <details><summary>Konsultasi percuma tu betul-betul percuma?</summary><p>Ya. Tiada caj dan tiada paksaan untuk sign up. Kalau rasa sesuai, baru kita bincang pakej.</p></details>
-    <details><summary>Kena ambil membership gym juga ke?</summary><p>Latihan dibuat di dalam gym Anytime Fitness EcoHill Mall. Semua pilihan membership dan pakej saya terangkan dengan jelas masa konsultasi, supaya anda boleh buat keputusan tanpa tekanan.</p></details>
-    <details><summary>Bila waktu latihan?</summary><p>Gym buka 24 jam. Waktu sesi PT kita aturkan ikut jadual anda dan slot yang ada.</p></details>
-    <details><summary>Lelaki je ke?</summary><p>Tidak. Lelaki dan perempuan dialu-alukan.</p></details>
+    <details><summary>Tak pernah masuk gym. Boleh?</summary><p>Boleh. Saya ajar dari asas: guna mesin, teknik dan berat yang sesuai.</p></details>
+    <details><summary>Umur 50+. Dah terlambat?</summary><p>Tak. Latihan kekuatan penting untuk tulang, sendi dan tenaga. Program ikut tahap anda.</p></details>
+    <details><summary>Ada sakit lutut / belakang / darah tinggi?</summary><p>Beritahu masa konsultasi. Saya pilih latihan yang sesuai. Masalah serius, rujuk doktor dahulu.</p></details>
+    <details><summary>Konsultasi betul-betul percuma?</summary><p>Ya. Tiada caj, tiada paksaan.</p></details>
+    <details><summary>Perlu membership gym?</summary><p>Latihan di Anytime Fitness EcoHill Mall. Pilihan membership &amp; pakej diterangkan masa konsultasi.</p></details>
+    <details><summary>Bila waktu latihan?</summary><p>Gym buka 24 jam. Sesi diatur ikut jadual anda.</p></details>
   </div>
 </section>
 
 <!-- FINAL CTA -->
 <section class="final">
-  <div class="wrap">
-    <h2>Mula hari ini.<br><span class="hl">Diri anda 5 tahun akan datang akan berterima kasih.</span></h2>
-    <p class="lead">Satu mesej WhatsApp je. Konsultasi & fitness assessment <b>PERCUMA</b> bersama Coach Am.</p>
-    <a class="btn wa-link" href="#" data-msg="final"><svg><use href="#wa"/></svg>WhatsApp Coach Am Sekarang</a>
-    <p class="btn-note">📍 Anytime Fitness EcoHill Mall, Setia EcoHill Walk, Semenyih</p>
+  <img class="final-bg" src="assets/proud.jpg" alt="Lelaki tersenyum selepas bersenam" width="1080" height="1350" loading="lazy" decoding="async">
+  <div class="wrap final-inner">
+    <h2>Mula hari ini.<br><span class="hl">Diri anda akan berterima kasih.</span></h2>
+    <a class="btn wa-link" href="#" data-msg="final"><svg><use href="#wa"/></svg>WhatsApp Coach Am</a>
+    <p class="btn-note">Konsultasi PERCUMA · Semenyih</p>
   </div>
 </section>
 
@@ -499,6 +494,7 @@ footer p+p{margin-top:8px}
     <p><b>Coach Am</b>, Certified Personal Trainer di Anytime Fitness EcoHill Mall, Semenyih.</p>
     <p>TikTok: <a href="https://www.tiktok.com/@mingfitness" target="_blank" rel="noopener">@mingfitness</a></p>
     <p>Hasil berbeza mengikut individu. Dapatkan nasihat doktor sebelum memulakan program senaman jika anda mempunyai masalah kesihatan.</p>
+    <p>Sesetengah gambar ialah ilustrasi suasana, bukan client sebenar.</p>
     <p>Laman ini bukan sebahagian daripada laman web Facebook atau Meta Platforms, Inc.</p>
   </div>
 </footer>
