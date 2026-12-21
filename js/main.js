@@ -13,11 +13,11 @@
   // Nombor WhatsApp Coach Am (format antarabangsa, tanpa + atau 0 di depan)
   var WA_NUMBER = "601111221417";
   var MSGS = {
-    hero:   "Hi Coach Am, saya nampak iklan. Saya nak tempah konsultasi & body assessment PERCUMA.",
-    offer:  "Hi Coach Am, saya nak slot konsultasi & body assessment PERCUMA.",
+    hero:   "Hi Coach Am, saya nampak iklan. Saya nak tempah konsultasi & fitness assessment PERCUMA.",
+    offer:  "Hi Coach Am, saya nak slot konsultasi & fitness assessment PERCUMA.",
     price:  "Hi Coach Am, saya nak tahu harga membership & pakej personal training.",
     final:  "Hi Coach Am, saya nak mula. Boleh saya tempah konsultasi PERCUMA?",
-    sticky: "Hi Coach Am, saya nak tempah konsultasi & body assessment PERCUMA."
+    sticky: "Hi Coach Am, saya nak tempah konsultasi & fitness assessment PERCUMA."
   };
   document.querySelectorAll(".wa-link").forEach(function (a) {
     var msg = MSGS[a.dataset.msg] || MSGS.hero;
