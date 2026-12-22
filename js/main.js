@@ -1,32 +1,113 @@
 (function () {
   "use strict";
 
-  // ===== META PIXEL =====
-  // Masukkan Pixel ID (nombor sahaja) di sini. Kosong = Pixel tidak dimuatkan.
+  // ===== TETAPAN =====
+  // Meta Pixel ID (nombor sahaja). Kosong = Pixel tidak dimuatkan.
   var PIXEL_ID = "";
+  // URL Web App Google Apps Script (lihat SETUP-GOOGLE-SHEET.md).
+  // Kosong = borang tetap berfungsi dan terus ke WhatsApp, cuma lead tidak disimpan.
+  var SHEET_URL = "";
+  // Nombor WhatsApp Coach Am (format antarabangsa, tanpa + atau 0 di depan)
+  var WA_NUMBER = "601111221417";
+
+  // ===== META PIXEL =====
   if (PIXEL_ID) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', PIXEL_ID);
     fbq('track', 'PageView');
   }
+  function track(ev, data) { if (window.fbq) fbq("track", ev, data || {}); }
 
-  // Nombor WhatsApp Coach Am (format antarabangsa, tanpa + atau 0 di depan)
-  var WA_NUMBER = "601111221417";
-  var MSGS = {
-    hero:   "Hi Coach Am, saya nampak iklan. Saya nak tempah konsultasi & fitness assessment PERCUMA.",
-    offer:  "Hi Coach Am, saya nak slot konsultasi & fitness assessment PERCUMA.",
-    price:  "Hi Coach Am, saya nak tahu harga membership & pakej personal training.",
-    final:  "Hi Coach Am, saya nak mula. Boleh saya tempah konsultasi PERCUMA?",
-    sticky: "Hi Coach Am, saya nak tempah konsultasi & fitness assessment PERCUMA."
-  };
+  function waUrl(text) {
+    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+  }
+
+  // Simpan UTM / fbclid dari iklan supaya tahu lead datang dari kempen mana
+  var qs = new URLSearchParams(location.search);
+  var SOURCE = {};
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid"].forEach(function (k) {
+    if (qs.get(k)) SOURCE[k] = qs.get(k).slice(0, 200);
+  });
+
+  // ===== BORANG LEAD =====
+  var dlg = document.getElementById("lead");
+  var form = document.getElementById("lead-form");
+  var errBox = document.getElementById("lead-err");
+  var submitBtn = form.querySelector("button[type=submit]");
+  var context = "hero";
+
+  // Pautan WhatsApp biasa sebagai fallback (jika JS/dialog tidak disokong)
   document.querySelectorAll(".wa-link").forEach(function (a) {
-    var msg = MSGS[a.dataset.msg] || MSGS.hero;
-    a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+    a.href = waUrl("Hi Coach Am, saya nak tempah konsultasi & fitness assessment PERCUMA.");
     a.target = "_blank";
     a.rel = "noopener";
-    a.addEventListener("click", function () {
-      if (window.fbq) fbq("track", "Lead", { content_name: a.dataset.msg });
+    a.addEventListener("click", function (e) {
+      if (!dlg || typeof dlg.showModal !== "function") return; // guna fallback
+      e.preventDefault();
+      context = a.dataset.msg || "hero";
+      errBox.textContent = "";
+      dlg.showModal();
+      track("Contact", { content_name: context });
     });
+  });
+
+  document.getElementById("lead-close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); }); // klik luar kotak
+
+  function normPhone(v) {
+    var d = v.replace(/[^\d]/g, "");
+    if (d.indexOf("60") === 0) d = "0" + d.slice(2);
+    return /^01\d{8,9}$/.test(d) ? d : null;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fd = new FormData(form);
+    if (fd.get("website")) return; // honeypot: bot
+    var name = (fd.get("name") || "").trim().slice(0, 60);
+    var phone = normPhone(fd.get("phone") || "");
+    var age = fd.get("age");
+    var goal = fd.get("goal");
+
+    if (name.length < 2) return showErr("Sila isi nama anda.");
+    if (!phone) return showErr("Sila isi nombor telefon yang betul (contoh 012-345 6789).");
+    if (!age) return showErr("Sila pilih umur anda.");
+    if (!goal) return showErr("Sila pilih goal anda.");
+
+    var ask = context === "price"
+      ? "Saya nak tahu harga membership & pakej personal training."
+      : "Saya nak tempah konsultasi & fitness assessment PERCUMA.";
+    var text = "Hi Coach Am, saya " + name + " (umur " + age + "). Goal saya: " + goal + ". " + ask;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sedang hantar…";
+    track("Lead", { content_name: context });
+
+    var go = function () { location.href = waUrl(text); };
+
+    if (!SHEET_URL) return go();
+
+    var payload = new URLSearchParams(Object.assign({
+      name: name, phone: phone, age: age, goal: goal, button: context,
+      page: location.origin + location.pathname
+    }, SOURCE));
+
+    // Simpan ke Google Sheet, kemudian terus ke WhatsApp.
+    // Tunggu maksimum 2.5 saat supaya customer tidak tersekat jika Sheet lambat.
+    var done = false;
+    var finish = function () { if (!done) { done = true; go(); } };
+    setTimeout(finish, 2500);
+    fetch(SHEET_URL, { method: "POST", mode: "no-cors", body: payload, keepalive: true })
+      .then(finish, finish);
+  });
+
+  function showErr(msg) { errBox.textContent = msg; }
+  form.addEventListener("input", function () { errBox.textContent = ""; });
+
+  // Reset butang bila pengguna kembali dari WhatsApp (butang "back")
+  window.addEventListener("pageshow", function () {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Teruskan ke WhatsApp";
   });
 
   // Butang bawah hanya muncul selepas butang hero hilang dari skrin

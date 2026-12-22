@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com; font-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com; font-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Coach Am | Personal Trainer di Semenyih – Konsultasi Percuma</title>
 <meta name="description" content="Personal training bersama Coach Am di Anytime Fitness EcoHill Mall, Semenyih. Jadi lebih fit, sihat dan bertenaga pada umur 30, 40, 50 ke atas. Tempah konsultasi & fitness assessment PERCUMA melalui WhatsApp.">
@@ -255,6 +255,30 @@ footer p+p{margin-top:6px}
 .sticky.show{transform:none}
 .sticky .btn{max-width:680px;margin:0 auto;padding:15px;font-size:17px}
 
+/* lead form */
+dialog#lead{border:0;padding:0;background:transparent;color:var(--txt);max-width:520px;width:100%;margin:auto auto 0;max-height:94svh}
+dialog#lead::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
+#lead-form{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));overflow:auto;max-height:94svh}
+#lead-form h3{font-family:Anton,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;margin-bottom:10px;padding-right:36px;line-height:1.1}
+.lead-x{position:absolute;top:14px;right:14px;background:none;border:0;color:var(--mut);cursor:pointer;padding:6px}
+.fl{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:10px}
+.fl input{display:block;width:100%;margin-top:5px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit;font-size:17px}
+.fl input:focus{outline:2px solid var(--acc);border-color:transparent}
+.pick{border:0;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px}
+.pick legend{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:6px;width:100%}
+.pick label{position:relative}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:inline-block;padding:9px 13px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
+.pick input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.pick input:focus-visible+span{outline:2px solid var(--acc2)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lead-err{color:var(--bad);font-size:14px;margin:0 0 8px}
+.lead-err:empty{display:none}
+#lead .btn{border:0;cursor:pointer;font-family:inherit}
+#lead .btn:disabled{opacity:.7;cursor:wait}
+.consent{font-size:11px;color:var(--mut);text-align:center;margin-top:10px}
+@media (min-width:720px){dialog#lead{margin:auto}#lead-form{border-radius:20px}}
+
 @media (min-width:720px){
   .hero{min-height:640px}
   .hero-inner{padding-top:280px}
@@ -488,6 +512,32 @@ footer p+p{margin-top:6px}
     <p class="btn-note">Konsultasi PERCUMA · Semenyih</p>
   </div>
 </section>
+
+<!-- BORANG LEAD (pop-up) -->
+<dialog id="lead" aria-labelledby="lead-title">
+  <form id="lead-form" novalidate>
+    <button type="button" id="lead-close" class="lead-x" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button>
+    <h3 id="lead-title">Konsultasi <span class="hl">PERCUMA</span></h3>
+    <label class="fl">Nama<input name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Nama anda"></label>
+    <label class="fl">No. WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required placeholder="012-345 6789"></label>
+    <fieldset class="pick"><legend>Umur</legend>
+      <label><input type="radio" name="age" value="20-an"><span>20-an</span></label>
+      <label><input type="radio" name="age" value="30-an"><span>30-an</span></label>
+      <label><input type="radio" name="age" value="40-an"><span>40-an</span></label>
+      <label><input type="radio" name="age" value="50+"><span>50+</span></label>
+    </fieldset>
+    <fieldset class="pick"><legend>Goal utama</legend>
+      <label><input type="radio" name="goal" value="Lebih bertenaga"><span>Lebih bertenaga</span></label>
+      <label><input type="radio" name="goal" value="Kuat & sihat"><span>Kuat &amp; sihat</span></label>
+      <label><input type="radio" name="goal" value="Kurangkan berat"><span>Kurangkan berat</span></label>
+      <label><input type="radio" name="goal" value="Kurang sakit sendi"><span>Kurang sakit sendi</span></label>
+    </fieldset>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="lead-err" class="lead-err" role="alert"></p>
+    <button type="submit" class="btn"><svg><use href="#wa"/></svg>Teruskan ke WhatsApp</button>
+    <p class="consent">Dengan meneruskan, anda setuju Coach Am menghubungi anda melalui WhatsApp. Maklumat anda tidak dikongsi dengan pihak lain.</p>
+  </form>
+</dialog>
 
 <footer>
   <div class="wrap">
