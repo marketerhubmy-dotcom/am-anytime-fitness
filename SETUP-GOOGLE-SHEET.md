@@ -28,7 +28,7 @@ masuk ke Google Sheet kau dulu, kemudian mereka terus dibawa ke WhatsApp.
 
 ## Kolum dalam Sheet
 
-Masa · Nama · No. WhatsApp · Umur · Goal · Butang yang ditekan · UTM (kempen iklan) · fbclid · Page · Status
+Masa · Nama · No. WhatsApp · Umur · Goal · Minat (PT / membership / belum pasti) · Butang yang ditekan · UTM (kempen iklan) · fbclid · Page · Status
 
 Kolum **Status** bermula dengan "Baru". Kau boleh tukar sendiri kepada
 "Dah WhatsApp", "Datang konsultasi", "Sign up" dan lain-lain untuk follow up.
@@ -38,5 +38,12 @@ Kolum **Status** bermula dengan "Baru". Kau boleh tukar sendiri kepada
 - Letak UTM pada link iklan Facebook, contohnya
   `...am-anytime-fitness/?utm_source=facebook&utm_campaign=raya2027`,
   supaya kau tahu kempen mana yang bawa lead.
-- Kalau ubah kod Apps Script nanti, guna **Deploy → Manage deployments → Edit →
-  Version: New version** supaya URL kekal sama.
+## Kemas kini script (tanpa tukar URL)
+
+1. Buka Sheet → **Extensions → Apps Script**.
+2. Padam semua kod, tampal kod terbaru dari `google-apps-script/Code.gs`, tekan **Save**.
+3. **Deploy → Manage deployments** → klik ikon ✏️ (Edit) pada deployment yang ada.
+4. **Version:** pilih **New version** → **Deploy**.
+
+URL kekal sama, jadi tak perlu ubah apa-apa di landing page.
+Jangan guna "New deployment", sebab itu akan cipta URL baru.

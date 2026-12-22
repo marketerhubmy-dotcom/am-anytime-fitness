@@ -69,17 +69,20 @@
     var age = fd.get("age");
     var goals = Array.prototype.slice.call(form.querySelectorAll('input[name="goal"]:checked'));
     var goal = goals.map(function (g) { return g.value; }).join(", ");
-    // Versi ringkas untuk Google Sheet (kolum Goal dihadkan 40 aksara oleh script)
-    var goalShort = goals.map(function (g) { return g.dataset.short; }).join(", ");
+    var interest = fd.get("interest");
 
     if (name.length < 2) return showErr("Sila isi nama anda.");
     if (!phone) return showErr("Sila isi nombor telefon yang betul (contoh 012-345 6789).");
     if (!age) return showErr("Sila pilih umur anda.");
     if (!goal) return showErr("Sila pilih sekurang-kurangnya satu goal.");
+    if (!interest) return showErr("Sila pilih apa yang anda berminat.");
 
-    var ask = context === "price"
-      ? "Saya nak tahu harga membership & pakej personal training."
-      : "Saya nak tempah konsultasi & fitness assessment PERCUMA.";
+    var ask = {
+      "Personal training": "Saya berminat dengan personal training dan nak tempah konsultasi PERCUMA.",
+      "Membership gym sahaja": "Saya berminat dengan membership gym. Boleh share info?",
+      "Belum pasti": "Saya belum pasti lagi, nak konsultasi PERCUMA dulu."
+    }[interest];
+    if (context === "price") ask += " Saya juga nak tahu harga.";
     var text = "Hi Coach Am, saya " + name + " (umur " + age + "). Goal saya: " + goal + ". " + ask;
 
     submitBtn.disabled = true;
@@ -91,7 +94,7 @@
     if (!SHEET_URL) return go();
 
     var payload = new URLSearchParams(Object.assign({
-      name: name, phone: phone, age: age, goal: goalShort, button: context,
+      name: name, phone: phone, age: age, goal: goal, interest: interest, button: context,
       page: location.origin + location.pathname
     }, SOURCE));
 
