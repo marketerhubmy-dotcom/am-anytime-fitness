@@ -266,6 +266,7 @@ dialog#lead::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
 .fl input:focus{outline:2px solid var(--acc);border-color:transparent}
 .pick{border:0;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px}
 .pick legend{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:6px;width:100%}
+.pick legend small{font-weight:400;font-size:12px}
 .pick label{position:relative}
 .pick input{position:absolute;opacity:0;pointer-events:none}
 .pick span{display:inline-block;padding:9px 13px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
@@ -526,11 +527,11 @@ dialog#lead::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
       <label><input type="radio" name="age" value="40-an"><span>40-an</span></label>
       <label><input type="radio" name="age" value="50+"><span>50+</span></label>
     </fieldset>
-    <fieldset class="pick"><legend>Goal utama</legend>
-      <label><input type="radio" name="goal" value="Lebih bertenaga"><span>Lebih bertenaga</span></label>
-      <label><input type="radio" name="goal" value="Kuat & sihat"><span>Kuat &amp; sihat</span></label>
-      <label><input type="radio" name="goal" value="Kurangkan berat"><span>Kurangkan berat</span></label>
-      <label><input type="radio" name="goal" value="Kurang sakit sendi"><span>Kurang sakit sendi</span></label>
+    <fieldset class="pick"><legend>Goal utama <small>(boleh pilih lebih dari satu)</small></legend>
+      <label><input type="checkbox" name="goal" value="Lebih bertenaga" data-short="Tenaga"><span>Lebih bertenaga</span></label>
+      <label><input type="checkbox" name="goal" value="Kuat & sihat" data-short="Kuat"><span>Kuat &amp; sihat</span></label>
+      <label><input type="checkbox" name="goal" value="Kurangkan berat" data-short="Berat"><span>Kurangkan berat</span></label>
+      <label><input type="checkbox" name="goal" value="Kurang sakit sendi" data-short="Sendi"><span>Kurang sakit sendi</span></label>
     </fieldset>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p id="lead-err" class="lead-err" role="alert"></p>

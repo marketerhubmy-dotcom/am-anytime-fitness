@@ -67,12 +67,15 @@
     var name = (fd.get("name") || "").trim().slice(0, 60);
     var phone = normPhone(fd.get("phone") || "");
     var age = fd.get("age");
-    var goal = fd.get("goal");
+    var goals = Array.prototype.slice.call(form.querySelectorAll('input[name="goal"]:checked'));
+    var goal = goals.map(function (g) { return g.value; }).join(", ");
+    // Versi ringkas untuk Google Sheet (kolum Goal dihadkan 40 aksara oleh script)
+    var goalShort = goals.map(function (g) { return g.dataset.short; }).join(", ");
 
     if (name.length < 2) return showErr("Sila isi nama anda.");
     if (!phone) return showErr("Sila isi nombor telefon yang betul (contoh 012-345 6789).");
     if (!age) return showErr("Sila pilih umur anda.");
-    if (!goal) return showErr("Sila pilih goal anda.");
+    if (!goal) return showErr("Sila pilih sekurang-kurangnya satu goal.");
 
     var ask = context === "price"
       ? "Saya nak tahu harga membership & pakej personal training."
@@ -88,7 +91,7 @@
     if (!SHEET_URL) return go();
 
     var payload = new URLSearchParams(Object.assign({
-      name: name, phone: phone, age: age, goal: goal, button: context,
+      name: name, phone: phone, age: age, goal: goalShort, button: context,
       page: location.origin + location.pathname
     }, SOURCE));
 
