@@ -93,10 +93,16 @@
     }, SOURCE));
 
     // Simpan ke Google Sheet, kemudian terus ke WhatsApp.
-    // Tunggu maksimum 2.5 saat supaya customer tidak tersekat jika Sheet lambat.
+    // sendBeacon diteruskan oleh browser walaupun page dah beralih ke WhatsApp,
+    // jadi customer tak perlu tunggu Google Sheet (yang boleh ambil 2-5 saat).
+    var queued = false;
+    try { queued = navigator.sendBeacon && navigator.sendBeacon(SHEET_URL, payload); } catch (err) { queued = false; }
+    if (queued) return setTimeout(go, 400);
+
+    // Fallback untuk browser lama: tunggu maksimum 4 saat
     var done = false;
     var finish = function () { if (!done) { done = true; go(); } };
-    setTimeout(finish, 2500);
+    setTimeout(finish, 4000);
     fetch(SHEET_URL, { method: "POST", mode: "no-cors", body: payload, keepalive: true })
       .then(finish, finish);
   });
