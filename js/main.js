@@ -8,7 +8,7 @@
   // Kosong = borang tetap berfungsi dan terus ke WhatsApp, cuma lead tidak disimpan.
   var SHEET_URL = "https://script.google.com/macros/s/AKfycbwck8_nYtsTGU6TPBQEjBbjFEB2N75WIfb2FKVrMnDKv_HpIKWKVNtoBuRZHNuSNSwO/exec";
   // Nombor WhatsApp Coach Am (format antarabangsa, tanpa + atau 0 di depan)
-  var WA_NUMBER = "601111221417";
+  var WA_NUMBER = "601153986104";
 
   // ===== META PIXEL =====
   if (PIXEL_ID) {
