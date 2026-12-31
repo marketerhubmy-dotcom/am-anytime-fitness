@@ -22,12 +22,52 @@
     return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
   }
 
-  // Simpan UTM / fbclid dari iklan supaya tahu lead datang dari kempen mana
-  var qs = new URLSearchParams(location.search);
-  var SOURCE = {};
-  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid"].forEach(function (k) {
-    if (qs.get(k)) SOURCE[k] = qs.get(k).slice(0, 200);
-  });
+  // Kekalkan sumber dalam tab ini selama 30 minit jika URL dibuka semula tanpa
+  // query. Lawatan bertag baharu menggantikan sumber lama, bukan mencampurkannya.
+  // Jangan anggap semua pautan Facebook/fbclid sebagai iklan berbayar.
+  var SOURCE_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid"];
+  var SOURCE_STORAGE_KEY = "coach-am-source-v1";
+  var SOURCE_MAX_AGE = 30 * 60 * 1000;
+
+  function sourceFields(values) {
+    var source = {};
+    SOURCE_KEYS.forEach(function (key) {
+      if (typeof values[key] === "string" && values[key]) source[key] = values[key].slice(0, 200);
+    });
+    return source;
+  }
+
+  function readSource() {
+    var qs = new URLSearchParams(location.search);
+    var incoming = {};
+    SOURCE_KEYS.forEach(function (key) { if (qs.get(key)) incoming[key] = qs.get(key); });
+    incoming = sourceFields(incoming);
+    var saved = null;
+    try { saved = JSON.parse(window.sessionStorage.getItem(SOURCE_STORAGE_KEY)); } catch (err) { /* storage disekat */ }
+    var age = saved && Date.now() - saved.at;
+    var cached = saved && saved.source && typeof saved.source === "object" &&
+      typeof saved.at === "number" && age >= 0 && age < SOURCE_MAX_AGE ? sourceFields(saved.source) : {};
+
+    if (Object.keys(incoming).length) {
+      // Pautan dengan click ID yang sama boleh kehilangan UTM ketika navigasi.
+      // Click ID baharu tidak boleh mewarisi ID iklan daripada klik sebelumnya.
+      if (incoming.fbclid && incoming.fbclid === cached.fbclid && Object.keys(incoming).length === 1) {
+        incoming = Object.assign({}, cached, incoming);
+      }
+      try {
+        window.sessionStorage.setItem(SOURCE_STORAGE_KEY, JSON.stringify({ at: Date.now(), source: incoming }));
+      } catch (err) { /* borang tetap berfungsi tanpa storage */ }
+      return incoming;
+    }
+
+    var externalReferrer = false;
+    try { externalReferrer = !!document.referrer && new URL(document.referrer).origin !== location.origin; } catch (err) { /* referrer tidak sah */ }
+    if (!externalReferrer && Object.keys(cached).length) return cached;
+    try { window.sessionStorage.removeItem(SOURCE_STORAGE_KEY); } catch (err) { /* storage disekat */ }
+    return {};
+  }
+
+  var SOURCE = readSource();
 
   // ===== BORANG LEAD =====
   var dlg = document.getElementById("lead");
@@ -35,6 +75,7 @@
   var errBox = document.getElementById("lead-err");
   var submitBtn = form.querySelector("button[type=submit]");
   var context = "hero";
+  var submitting = false;
 
   // Pautan WhatsApp biasa sebagai fallback (jika JS/dialog tidak disokong)
   document.querySelectorAll(".wa-link").forEach(function (a) {
@@ -62,6 +103,7 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (submitting) return;
     var fd = new FormData(form);
     if (fd.get("website")) return; // honeypot: bot
     var name = (fd.get("name") || "").trim().slice(0, 60);
@@ -85,6 +127,7 @@
     if (context === "price") ask += " Saya juga nak tahu harga.";
     var text = "Hi Coach Am, saya " + name + " (umur " + age + "). Goal saya: " + goal + ". " + ask;
 
+    submitting = true;
     submitBtn.disabled = true;
     submitBtn.textContent = "Sedang hantar…";
     track("Lead", { content_name: context });
@@ -118,6 +161,7 @@
 
   // Reset butang bila pengguna kembali dari WhatsApp (butang "back")
   window.addEventListener("pageshow", function () {
+    submitting = false;
     submitBtn.disabled = false;
     submitBtn.textContent = "Teruskan ke WhatsApp";
   });
